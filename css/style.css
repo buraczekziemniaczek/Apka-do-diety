@@ -1,0 +1,56 @@
+:root {
+  --tlo: #2a2d31; --pole: #363a3f; --pole2: #202326; --linia: #50565d;
+  --ziel: #5fd39a; --nieb: #74b9ff; --na-kolorze: #10181f; --tekst: #f2f4f5; --drugi: #b9c0c7; --zle: #ff9d93;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--tlo); color: var(--tekst); font: 17px/1.45 system-ui, Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior-y: contain; }
+main { max-width: 640px; margin: auto; padding: calc(16px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom)); }
+h1 { font-size: 28px; line-height: 1.2; } h2 { font-size: 20px; line-height: 1.25; margin: 26px 0 10px; }
+a { color: inherit; text-decoration: none; }
+p { margin: 8px 0; overflow-wrap: anywhere; } .maly { font-size: 15px; color: var(--drugi); } .blad { color: var(--zle); } .blad:empty { display: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--nieb); outline-offset: 2px; }
+
+.zielony, .niebieski, .przycisk { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 16px; width: 100%; border-radius: 14px; border: 0; text-align: center; font-weight: 650; }
+.zielony { background: var(--ziel); color: var(--na-kolorze); }
+.niebieski { background: var(--nieb); color: var(--na-kolorze); }
+.przycisk { background: none; border: 1px solid var(--linia); color: var(--nieb); }
+.przycisk.zly { color: var(--zle); }
+button:active, .wiersz:active { opacity: .65; }
+.rzad { display: flex; gap: 10px; align-items: end; } .rzad > * { flex: 1; min-width: 0; }
+.stos { display: grid; gap: 10px; }
+.kolo { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--linia); background: var(--pole); color: var(--nieb); font-size: 24px; line-height: 1; padding: 0; }
+.gora { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; } .gora h1::first-letter { text-transform: uppercase; }
+
+input, textarea { width: 100%; min-height: 52px; padding: 12px 14px; background: var(--pole2); border: 1px solid var(--linia); border-radius: 14px; color-scheme: dark; }
+textarea { display: block; resize: none; field-sizing: content; min-height: 80px; max-height: 40dvh; }
+::placeholder { color: #a3abb3; opacity: 1; }
+label { display: block; color: var(--drugi); font-size: 15px; } label > input, label > textarea { margin-top: 4px; color: var(--tekst); font-size: 17px; }
+
+.karta { background: var(--pole); border-radius: 16px; padding: 14px 16px; margin: 16px 0; } .karta h2 { margin: 0 0 10px; }
+.lista { list-style: none; padding: 0; margin: 16px 0; }
+.wiersz { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 0; background: none; border: 0; border-bottom: 1px solid var(--linia); text-align: left; }
+.wiersz > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.wiersz small { display: block; font-size: 14.5px; color: var(--drugi); }
+.wiersz time { flex: none; width: 48px; color: var(--drugi); font-variant-numeric: tabular-nums; }
+.wiersz strong { flex: none; text-align: right; color: var(--ziel); font-variant-numeric: tabular-nums; } .wiersz strong small { font-weight: 400; }
+.wiersz .opis { white-space: pre-line; }
+.suma { font-size: 34px; line-height: 1.1; font-weight: 700; color: var(--ziel); font-variant-numeric: tabular-nums; } .suma small { font-size: 18px; }
+.ocena { display: inline-block; padding: 3px 12px; border-radius: 14px; font-size: 15px; background: var(--pole2); color: var(--tekst); }
+.ocena.dobra { color: var(--ziel); } .ocena.zla { color: var(--zle); }
+.puste { text-align: center; padding: 28px 12px; color: var(--drugi); }
+
+#menu { position: fixed; inset: auto 0 0; display: flex; background: var(--pole2); border-top: 1px solid var(--linia); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
+#menu a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 66px; font-size: 14px; color: var(--drugi); }
+#menu svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+#menu a[aria-current] { color: var(--nieb); }
+
+dialog { width: 100%; max-width: 640px; max-height: 88dvh; margin: auto auto 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 22px 22px 0 0; background: var(--tlo); color: var(--tekst); overflow-y: auto; }
+dialog::backdrop { background: #000a; }
+dialog h2 { margin: 0 0 12px; } dialog .stopka { margin-top: 18px; } dialog label { margin-top: 12px; }
+#dymek { position: fixed; z-index: 9; left: 12px; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); max-width: 616px; margin: auto; display: flex; align-items: center; gap: 8px; background: var(--tekst); color: var(--na-kolorze); border-radius: 14px; padding: 8px 8px 8px 16px; min-height: 56px; }
+#dymek span { flex: 1; } #dymek button { min-height: 44px; border: 0; background: none; color: #0b5cab; font-weight: 700; padding: 0 12px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

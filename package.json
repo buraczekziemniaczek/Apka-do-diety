@@ -1,0 +1,6 @@
+{
+  "name": "dziennik-jedzenia",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node testy/logika.test.mjs" }
+}
